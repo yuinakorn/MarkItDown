@@ -166,3 +166,9 @@ cython_debug/
 src/.DS_Store
 .DS_Store
 .cursorrules
+
+# IDE and agent state
+.serena/
+.env*
+*.env
+

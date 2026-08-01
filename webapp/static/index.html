@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MarkItDown Web</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+  <main class="app-shell">
+    <section class="workspace" aria-label="MarkItDown converter">
+      <aside class="input-panel">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">M</div>
+          <div>
+            <h1>MarkItDown</h1>
+            <p>แปลงไฟล์เป็น Markdown</p>
+          </div>
+        </div>
+
+        <form id="convert-form" class="convert-form">
+          <label class="drop-zone" for="file-input">
+            <input id="file-input" name="file" type="file" />
+            <span class="drop-icon" aria-hidden="true">+</span>
+            <span id="file-label" class="file-label">เลือกไฟล์</span>
+          </label>
+
+          <label class="field">
+            <span>หรือวางข้อความ</span>
+            <textarea id="text-input" name="text" rows="10" spellcheck="false"></textarea>
+          </label>
+
+          <div class="compact-grid">
+            <label class="field">
+              <span>นามสกุลไฟล์</span>
+              <input id="extension-input" name="extension" type="text" placeholder="pdf, docx, html" />
+            </label>
+
+            <label class="toggle">
+              <input id="plugins-input" name="use_plugins" type="checkbox" />
+              <span>Plugins</span>
+            </label>
+
+            <label class="toggle">
+              <input id="ocr-input" name="enable_ocr" type="checkbox" />
+              <span>OCR</span>
+            </label>
+          </div>
+
+          <div id="ocr-settings" class="ocr-settings" hidden>
+            <label class="field">
+              <span>OpenAI API key</span>
+              <input id="api-key-input" name="api_key" type="password" autocomplete="off"
+                placeholder="เว้นว่างได้ถ้าใช้ local base URL" />
+            </label>
+
+            <label class="field">
+              <span>OpenAI-compatible base URL</span>
+              <input id="base-url-input" name="base_url" type="url" value="http://127.0.0.1:11434/v1"
+                placeholder="http://127.0.0.1:11434/v1" />
+            </label>
+
+            <label class="field">
+              <span>Vision model</span>
+              <input id="model-input" name="llm_model" type="text" value="qwen2.5vl:3b" />
+            </label>
+
+            <label class="field">
+              <span>OCR prompt</span>
+              <textarea id="ocr-prompt-input" name="ocr_prompt" rows="4"
+                spellcheck="false">Extract all readable text from this image. Return only the extracted text, preserving the original order, line breaks, and table-like structure. Do not add commentary.</textarea>
+            </label>
+          </div>
+
+          <label class="toggle wide-toggle">
+            <input id="data-uri-input" name="keep_data_uris" type="checkbox" />
+            <span>Keep data URIs</span>
+          </label>
+
+          <button id="convert-button" class="primary-button" type="submit">
+            <span class="button-icon" aria-hidden="true">-></span>
+            แปลงเป็น Markdown
+          </button>
+        </form>
+      </aside>
+
+      <section class="output-panel">
+        <header class="output-toolbar">
+          <div>
+            <h2>Markdown</h2>
+            <p id="status-text">พร้อมใช้งาน</p>
+          </div>
+          <div class="toolbar-actions">
+            <button id="copy-button" class="icon-button" type="button" title="Copy" disabled>Copy</button>
+            <button id="download-button" class="icon-button" type="button" title="Download" disabled>Save</button>
+          </div>
+        </header>
+
+        <textarea id="markdown-output" class="markdown-output" spellcheck="false" readonly></textarea>
+      </section>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
